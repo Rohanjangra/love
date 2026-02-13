@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Love Proposal 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top, #1a1a2e, #0f0f1b);
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Floating hearts */
+body::before {
+    content: "💜 💖 💕 💘 💗 💞 💓 💝";
+    position: absolute;
+    font-size: 40px;
+    animation: float 20s linear infinite;
+    opacity: 0.15;
+    white-space: nowrap;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); }
+    100% { transform: translateY(-100vh); }
+}
+
+/* Glass card */
+.container {
+    position: relative;
+    background: rgba(255,255,255,0.08);
+    padding: 50px;
+    border-radius: 25px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 40px rgba(255, 0, 128, 0.6);
+    text-align: center;
+    color: white;
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px #ff00aa;
+}
+
+/* Buttons */
+button {
+    padding: 12px 30px;
+    margin: 10px;
+    border-radius: 30px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+}
+
+#yesBtn {
+    background: #ff0080;
+    color: white;
+    box-shadow: 0 0 15px #ff0080;
+}
+
+#yesBtn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px #ff0080, 0 0 40px #ff0080;
+}
+
+#noBtn {
+    background: #222;
+    color: white;
+    position: absolute;
+}
+
+.success {
+    font-size: 40px;
+    text-align: center;
+    color: #ff00aa;
+    text-shadow: 0 0 20px #ff00aa;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>✨ Will You Glow With Me Forever? 💖 ✨</h1>
+    <button id="yesBtn" onclick="yesClicked()">I Love You Too 💕</button>
+    <button id="noBtn">Nooo 😜</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", function() {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+function yesClicked() {
+    document.body.innerHTML = `
+        <div class="success">
+            💖 She Said YES!!! 💖 <br><br>
+            Forever Starts Now ✨
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>
